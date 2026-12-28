@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Dhanushya ❤️ — Birthday &amp; New Year 2027</title>
+  <meta
+    name="description"
+    content="A magical Birthday Celebration and New Year 2027 surprise crafted especially for Dhanushya."
+  />
+  <meta name="theme-color" content="#ff6fa5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-menu">
+  <!-- Full-screen transition curtain between magical worlds -->
+  <div class="magic-curtain" id="magicCurtain" aria-hidden="true">
+    <div class="curtain-sparkle">✨💗✨</div>
+  </div>
+
+  <!-- Dedicated particle canvas for confetti, heart fireworks, and NYE fireworks -->
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient floating background layers (styled per mode) -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Floating Experience Switcher (visible inside Birthday & New Year views) -->
+  <header class="floating-nav" id="floatingNav" hidden>
+    <button type="button" class="nav-pill" id="backToMenuBtn" aria-label="Return to opening menu">
+      <span aria-hidden="true">☰</span>
+      <span>Menu</span>
+    </button>
+    <div class="nav-switcher" role="tablist" aria-label="Switch celebration">
+      <button
+        type="button"
+        class="nav-pill nav-tab"
+        id="tabBirthday"
+        data-switch="birthday"
+        role="tab"
+        aria-selected="false"
+      >
+        🎂 Birthday
+      </button>
+      <button
+        type="button"
+        class="nav-pill nav-tab"
+        id="tabNewYear"
+        data-switch="newyear"
+        role="tab"
+        aria-selected="false"
+      >
+        🎆 2027
+      </button>
+    </div>
+    <button
+      type="button"
+      class="nav-pill nav-sound"
+      id="musicToggleBtn"
+      aria-label="Play gentle background melody"
+      aria-pressed="false"
+      title="Play melody"
+    >
+      🎵
+    </button>
+    <button
+      type="button"
+      class="nav-pill nav-sound"
+      id="confettiBurstBtn"
+      aria-label="Release celebration sparkles"
+      title="Sparkles!"
+    >
+      ✨
+    </button>
+  </header>
+
+  <!-- ======================================================================
+       OPENING SORRY SCREEN — Heartfelt Apology Before The Surprises
+       ====================================================================== -->
+  <section class="view view-sorry" id="viewSorry" aria-label="Apology message for Dhanushya" hidden>
+    <div class="sorry-hearts" aria-hidden="true">
+      <span class="sh sh1">💗</span>
+      <span class="sh sh2">🥺</span>
+      <span class="sh sh3">💕</span>
+      <span class="sh sh4">🌸</span>
+      <span class="sh sh5">💖</span>
+      <span class="sh sh6">✨</span>
+    </div>
+
+    <div class="sorry-card" id="sorryCard">
+      <span class="sorry-eyebrow">Before Anything Else... 🥺</span>
+
+      <!-- Cute apologetic teddy bear holding a heart -->
+      <div class="sorry-teddy" aria-hidden="true">
+        <svg viewBox="0 0 180 165" width="150" height="138" fill="none">
+          <!-- Ears -->
+          <circle cx="52" cy="42" r="21" fill="#c98d63" />
+          <circle cx="52" cy="42" r="11" fill="#f7bdd1" />
+          <circle cx="128" cy="42" r="21" fill="#c98d63" />
+          <circle cx="128" cy="42" r="11" fill="#f7bdd1" />
+          <!-- Body -->
+          <ellipse cx="90" cy="126" rx="44" ry="34" fill="#c98d63" />
+          <ellipse cx="90" cy="129" rx="28" ry="22" fill="#f2d5bd" />
+          <!-- Head -->
+          <ellipse cx="90" cy="70" rx="48" ry="42" fill="#d59a70" />
+          <!-- Snout -->
+          <ellipse cx="90" cy="84" rx="20" ry="15" fill="#f7dfc9" />
+          <!-- Nose & gentle sad/sweet smile -->
+          <ellipse cx="90" cy="78" rx="6.5" ry="4.8" fill="#593524" />
+          <path d="M82 88 Q90 83 98 88" stroke="#593524" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          <!-- Puppy-dog glossy eyes -->
+          <circle cx="71" cy="64" r="6.5" fill="#3a2015" />
+          <circle cx="109" cy="64" r="6.5" fill="#3a2015" />
+          <circle cx="69" cy="62" r="2.4" fill="#ffffff" />
+          <circle cx="73" cy="66" r="1.1" fill="#ffffff" />
+          <circle cx="107" cy="62" r="2.4" fill="#ffffff" />
+          <circle cx="111" cy="66" r="1.1" fill="#ffffff" />
+          <!-- Worried cute brows -->
+          <path d="M62 54 Q70 50 77 54" stroke="#593524" stroke-width="2.4" stroke-linecap="round" fill="none" />
+          <path d="M103 54 Q110 50 118 54" stroke="#593524" stroke-width="2.4" stroke-linecap="round" fill="none" />
+          <!-- Rosy cheeks -->
+          <ellipse cx="55" cy="76" rx="9" ry="5.5" fill="#ff9bc0" opacity="0.72" />
+          <ellipse cx="125" cy="76" rx="9" ry="5.5" fill="#ff9bc0" opacity="0.72" />
+          <!-- Paws holding the heart -->
+          <ellipse cx="62" cy="119" rx="14" ry="11" fill="#c98d63" />
+          <ellipse cx="118" cy="119" rx="14" ry="11" fill="#c98d63" />
+          <!-- Big glowing pink heart -->
+          <path
+            d="M90 144 C90 144 58 124 58 106 C58 95 67 88 77 88 C84 88 88 92 90 96 C92 92 96 88 103 88 C113 88 122 95 122 106 C122 124 90 144 90 144 Z"
+            fill="#ff5c99"
+            stroke="#ffffff"
+            stroke-width="3"
+          />
+          <path d="M71 98 Q75 94 80 96" stroke="#ffd2e4" stroke-width="2.8" stroke-linecap="round" opacity="0.85" />
+        </svg>
+      </div>
+
+      <h1 class="sorry-title">I’m Really, Truly Sorry, Dhanu 🥺❤️</h1>
+
+      <p class="sorry-text">
+        I know I messed up and hurt you, and I hate knowing I made you sad.<br />
+        You mean the entire world to me, and your smile is all I ever want to see.<br />
+        Please forgive your silly guy... I made something special just for you. 💗
+      </p>
+
+      <p class="sorry-plea" id="sorryPlea" hidden aria-live="polite"></p>
+
+      <div class="sorry-actions" id="sorryActions">
+        <button type="button" class="btn-magic btn-pink btn-glow sorry-forgive-btn" id="forgiveBtn">
+          Okay, I Forgive You ❤️
+        </button>
+        <button type="button" class="btn-magic btn-cream sorry-mad-btn" id="stillMadBtn">
+          Still A Little Mad 😤
+        </button>
+      </div>
+
+      <div class="sorry-accepted" id="sorryAccepted" hidden aria-live="polite">
+        <span class="sorry-accepted-emoji" aria-hidden="true">🥺💖🎉</span>
+        <h2>Thank You, My Princess!</h2>
+        <p>You just made me the happiest guy ever — opening your surprises now... ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       OPENING MENU — Choose Your Magical Experience
+       ====================================================================== -->
+  <main class="view view-menu active" id="viewMenu" aria-label="Celebration menu">
+    <div class="menu-shell">
+      <div class="menu-badge">Crafted With Love For Dhanushya ❤️</div>
+      <h1 class="menu-title">Two Magical Surprises Wait For You</h1>
+      <p class="menu-subtitle">
+        Pick a celebration to begin — both are filled with wishes, sparkles, and love just for you.
+      </p>
+
+      <div class="menu-cards">
+        <button type="button" class="menu-card menu-card-birthday" id="openBirthdayBtn">
+          <span class="menu-card-glow" aria-hidden="true"></span>
+          <span class="menu-card-number">01</span>
+          <span class="menu-card-icon" aria-hidden="true">🎂</span>
+          <span class="menu-card-title">Birthday Surprise 🎂</span>
+          <span class="menu-card-desc">
+            Balloons, rose petals, a glowing 3D cake, heart fireworks, a love letter &amp; your special gallery.
+          </span>
+          <span class="menu-card-cta">Open Birthday Magic &rarr;</span>
+        </button>
+
+        <button type="button" class="menu-card menu-card-newyear" id="openNewYearBtn">
+          <span class="menu-card-glow" aria-hidden="true"></span>
+          <span class="menu-card-number">02</span>
+          <span class="menu-card-icon" aria-hidden="true">🎆</span>
+          <span class="menu-card-title">New Year Surprise 🎆</span>
+          <span class="menu-card-desc">
+            Starry midnight sky, live 2027 countdown, interactive fireworks, glowing sky lanterns &amp; wishes.
+          </span>
+          <span class="menu-card-cta">Open 2027 Magic &rarr;</span>
+        </button>
+      </div>
+
+      <p class="menu-hint">Tip: Best enjoyed with a big smile &amp; a wish ready! 💗</p>
+      <div class="menu-reopen-sorry">
+        <button type="button" class="link-subtle menu-sorry-link" id="reopenSorryBtn">
+          Read my sorry note again 🥺
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       EXPERIENCE 1: BIRTHDAY CELEBRATION FOR DHANUSHYA
+       ====================================================================== -->
+  <div class="view view-birthday" id="viewBirthday" hidden>
+    <!-- 1.1 Birthday Opening Screen -->
+    <section class="bday-hero" id="bdayTop">
+      <div class="bday-balloons" id="bdayBalloons" aria-hidden="true"></div>
+
+      <div class="bday-hero-inner">
+        <div class="bday-teddy-wrap" aria-label="Cute teddy bear holding a birthday cake with glowing candles">
+          <!-- Custom illustrated cute teddy bear holding a birthday cake -->
+          <svg
+            class="teddy-svg"
+            viewBox="0 0 320 300"
+            role="img"
+            aria-label="Cute plush teddy bear holding a pink birthday cake"
+          >
+            <defs>
+              <radialGradient id="furGrad" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f5c99f" />
+                <stop offset="70%" stop-color="#d79b68" />
+                <stop offset="100%" stop-color="#b87b4b" />
+              </radialGradient>
+              <radialGradient id="innerEarGrad" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#ffd9e6" />
+                <stop offset="100%" stop-color="#f3a6c2" />
+              </radialGradient>
+              <radialGradient id="muzzleGrad" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fff4ea" />
+                <stop offset="100%" stop-color="#f2d6bc" />
+              </radialGradient>
+              <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(255,230,120,0.95)" />
+                <stop offset="50%" stop-color="rgba(255,150,180,0.45)" />
+                <stop offset="100%" stop-color="rgba(255,150,180,0)" />
+              </radialGradient>
+              <linearGradient id="miniCakeBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff8db8" />
+                <stop offset="50%" stop-color="#ffb8d4" />
+                <stop offset="100%" stop-color="#f06f9f" />
+              </linearGradient>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#d95b8f" flood-opacity="0.22" />
+              </filter>
+            </defs>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="160" cy="276" rx="95" ry="15" fill="rgba(219, 86, 139, 0.16)" />
+
+            <!-- Party hat -->
+            <g class="teddy-hat" transform="rotate(-12 160 66)">
+              <polygon points="160,12 128,74 192,74" fill="#ff5e9c" />
+              <path d="M142,46 Q160,54 178,46" stroke="#ffe184" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M133,62 Q160,72 187,62" stroke="#fff1f7" stroke-width="4" fill="none" stroke-linecap="round" />
+              <circle cx="160" cy="12" r="9" fill="#ffe184" />
+            </g>
+
+            <!-- Ears -->
+            <circle cx="106" cy="86" r="28" fill="url(#furGrad)" />
+            <circle cx="106" cy="86" r="16" fill="url(#innerEarGrad)" />
+            <circle cx="214" cy="86" r="28" fill="url(#furGrad)" />
+            <circle cx="214" cy="86" r="16" fill="url(#innerEarGrad)" />
+
+            <!-- Body -->
+            <ellipse cx="160" cy="212" rx="68" ry="62" fill="url(#furGrad)" filter="url(#softShadow)" />
+            <ellipse cx="160" cy="218" rx="44" ry="40" fill="url(#muzzleGrad)" opacity="0.88" />
+
+            <!-- Feet -->
+            <ellipse cx="118" cy="264" rx="28" ry="20" fill="url(#furGrad)" />
+            <ellipse cx="118" cy="265" rx="15" ry="10" fill="url(#innerEarGrad)" />
+            <ellipse cx="202" cy="264" rx="28" ry="20" fill="url(#furGrad)" />
+            <ellipse cx="202" cy="265" rx="15" ry="10" fill="url(#innerEarGrad)" />
+
+            <!-- Head -->
+            <circle cx="160" cy="126" r="62" fill="url(#furGrad)" filter="url(#softShadow)" />
+
+            <!-- Rosy cheeks -->
+            <ellipse cx="122" cy="138" rx="14" ry="9" fill="#ff7aa8" opacity="0.45" />
+            <ellipse cx="198" cy="138" rx="14" ry="9" fill="#ff7aa8" opacity="0.45" />
+
+            <!-- Eyes -->
+            <g class="teddy-eyes">
+              <circle cx="137" cy="118" r="7.5" fill="#3a231c" />
+              <circle cx="139.5" cy="115.5" r="2.6" fill="#ffffff" />
+              <circle cx="183" cy="118" r="7.5" fill="#3a231c" />
+              <circle cx="185.5" cy="115.5" r="2.6" fill="#ffffff" />
+            </g>
+
+            <!-- Muzzle, nose & smile -->
+            <ellipse cx="160" cy="140" rx="24" ry="18" fill="url(#muzzleGrad)" />
+            <ellipse cx="160" cy="132" rx="8.5" ry="6.2" fill="#4b2a22" />
+            <path d="M160 138 L160 144 M160 144 Q151 151 146 144 M160 144 Q169 151 174 144"
+                  stroke="#4b2a22" stroke-width="2.6" fill="none" stroke-linecap="round" />
+
+            <!-- Cute bow tie -->
+            <g transform="translate(160 184)">
+              <path d="M0 0 L-22 -11 Q-26 0 -22 11 Z" fill="#ff5e9c" />
+              <path d="M0 0 L22 -11 Q26 0 22 11 Z" fill="#ff5e9c" />
+              <circle cx="0" cy="0" r="6" fill="#ffd25e" />
+            </g>
+
+            <!-- Arms hugging cake -->
+            <ellipse cx="102" cy="212" rx="22" ry="30" transform="rotate(-32 102 212)" fill="url(#furGrad)" />
+            <ellipse cx="218" cy="212" rx="22" ry="30" transform="rotate(32 218 212)" fill="url(#furGrad)" />
+
+            <!-- Mini Birthday Cake held by Teddy -->
+            <g class="teddy-cake" transform="translate(160 228)">
+              <!-- Plate -->
+              <ellipse cx="0" cy="18" rx="52" ry="10" fill="#fff9fc" stroke="#f6bfd4" stroke-width="2" />
+              <!-- Cake body -->
+              <rect x="-38" y="-22" width="76" height="38" rx="9" fill="url(#miniCakeBody)" />
+              <!-- Frosting drips -->
+              <path d="M-38 -14 Q-30 -2 -22 -12 Q-12 2 -2 -12 Q8 0 18 -12 Q28 -2 38 -14 L38 -20 Q0 -28 -38 -20 Z"
+                    fill="#fff7fa" />
+              <!-- Decorative heart -->
+              <path d="M0 5 C-4 0 -10 2 -10 7 C-10 12 0 17 0 17 C0 17 10 12 10 7 C10 2 4 0 0 5 Z"
+                    fill="#ffe07d" transform="translate(0 -4) scale(0.75)" />
+              <!-- Candles -->
+              <g class="mini-candle">
+                <rect x="-20" y="-44" width="6" height="22" rx="2" fill="#ffe184" />
+                <circle class="svg-glow" cx="-17" cy="-52" r="14" fill="url(#flameGlow)" />
+                <path class="svg-flame" d="M-17 -59 C-12 -52 -13 -45 -17 -45 C-21 -45 -22 -52 -17 -59 Z" fill="#ffbe3b" />
+              </g>
+              <g class="mini-candle">
+                <rect x="-3" y="-48" width="6" height="26" rx="2" fill="#ff8db8" />
+                <circle class="svg-glow" cx="0" cy="-56" r="15" fill="url(#flameGlow)" />
+                <path class="svg-flame" d="M0 -63 C5 -56 4 -49 0 -49 C-4 -49 -5 -56 0 -63 Z" fill="#ffbe3b" />
+              </g>
+              <g class="mini-candle">
+                <rect x="14" y="-44" width="6" height="22" rx="2" fill="#a8e0ff" />
+                <circle class="svg-glow" cx="17" cy="-52" r="14" fill="url(#flameGlow)" />
+                <path class="svg-flame" d="M17 -59 C22 -52 21 -45 17 -45 C13 -45 12 -52 17 -59 Z" fill="#ffbe3b" />
+              </g>
+            </g>
+
+            <!-- Little paws gripping the plate -->
+            <circle cx="113" cy="236" r="12" fill="url(#furGrad)" />
+            <circle cx="207" cy="236" r="12" fill="url(#furGrad)" />
+          </svg>
+        </div>
+
+        <p class="bday-eyebrow">A Special Birthday Celebration</p>
+        <h1 class="bday-hero-title">WAITTT DHANU! 🥺❤️</h1>
+        <p class="bday-hero-line">Today is not just another special day...</p>
+        <p class="bday-hero-lead">
+          Because someone as beautiful as you deserves the most beautiful celebration! 🎂
+        </p>
+
+        <div class="bday-hero-actions">
+          <a href="#cakeSection" class="btn-magic btn-pink">
+            Make Your Wish 🎂
+          </a>
+          <button type="button" class="btn-magic btn-cream" id="heroConfettiBtn">
+            Pop Confetti 🎉
+          </button>
+        </div>
+
+        <a href="#cakeSection" class="scroll-cue" aria-label="Scroll to birthday cake">
+          <span>Scroll for your surprises</span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 1.2 Birthday Cake Surprise -->
+    <section class="bday-section bday-cake-section" id="cakeSection">
+      <div class="section-inner reveal">
+        <p class="section-tag">Birthday Cake Surprise</p>
+        <h2 class="section-heading">Make a Wish, My Princess! 🎂💗</h2>
+        <p class="section-sub" id="cakePromptText">
+          Close your eyes, think of your happiest dream, and blow out the glowing candles.
+        </p>
+
+        <!-- 3D-style CSS Pink Birthday Cake -->
+        <div class="cake-stage" id="cakeStage">
+          <div class="cake-halo" aria-hidden="true"></div>
+          <div class="cake-3d" id="cake3d" aria-label="3D pink birthday cake with glowing candles">
+            <!-- Candles row -->
+            <div class="cake-candles" id="cakeCandles">
+              <div class="candle" style="--candle-color: #ff9ec4; --delay: 0s;">
+                <span class="wick"></span>
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle" style="--candle-color: #ffe28a; --delay: 0.14s;">
+                <span class="wick"></span>
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle candle-tall" style="--candle-color: #ffb6d5; --delay: 0.28s;">
+                <span class="wick"></span>
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle" style="--candle-color: #ffe28a; --delay: 0.42s;">
+                <span class="wick"></span>
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle" style="--candle-color: #ff9ec4; --delay: 0.56s;">
+                <span class="wick"></span>
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+            </div>
+
+            <!-- Top tier -->
+            <div class="cake-tier tier-top">
+              <div class="tier-surface">
+                <span class="berry b1"></span>
+                <span class="berry b2"></span>
+                <span class="berry b3"></span>
+                <span class="berry b4"></span>
+              </div>
+              <div class="tier-body">
+                <div class="icing-drips">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="sprinkles" aria-hidden="true">
+                  <i style="--x: 15%; --y: 58%; --c: #fff176; --r: 22deg;"></i>
+                  <i style="--x: 34%; --y: 72%; --c: #ffffff; --r: -35deg;"></i>
+                  <i style="--x: 56%; --y: 55%; --c: #ffd166; --r: 50deg;"></i>
+                  <i style="--x: 78%; --y: 68%; --c: #fff; --r: -18deg;"></i>
+                  <i style="--x: 88%; --y: 44%; --c: #ffeb3b; --r: 12deg;"></i>
+                </div>
+              </div>
+              <div class="pearl-ring"></div>
+            </div>
+
+            <!-- Bottom tier -->
+            <div class="cake-tier tier-bottom">
+              <div class="tier-surface"></div>
+              <div class="tier-body">
+                <div class="icing-drips drips-wide">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-ribbon">
+                  <span class="ribbon-heart">♥</span>
+                </div>
+                <div class="sprinkles" aria-hidden="true">
+                  <i style="--x: 12%; --y: 62%; --c: #ffe28a; --r: 15deg;"></i>
+                  <i style="--x: 26%; --y: 48%; --c: #fff; --r: -42deg;"></i>
+                  <i style="--x: 42%; --y: 78%; --c: #ffd166; --r: 28deg;"></i>
+                  <i style="--x: 68%; --y: 74%; --c: #fff; --r: -24deg;"></i>
+                  <i style="--x: 84%; --y: 58%; --c: #ffe28a; --r: 36deg;"></i>
+                </div>
+              </div>
+              <div class="pearl-ring pearl-ring-lg"></div>
+            </div>
+
+            <!-- Golden Cake Stand -->
+            <div class="cake-plate"></div>
+            <div class="cake-pedestal"></div>
+            <div class="cake-base"></div>
+          </div>
+        </div>
+
+        <div class="cake-controls">
+          <button type="button" class="btn-magic btn-pink btn-glow" id="blowCandlesBtn">
+            Blow Your Candles ✨
+          </button>
+          <button type="button" class="btn-magic btn-cream" id="relightCandlesBtn" hidden>
+            Relight Candles 🕯️
+          </button>
+        </div>
+
+        <!-- Magical message revealed after candles are blown out -->
+        <div class="wish-reveal" id="wishReveal" hidden aria-live="polite">
+          <div class="wish-sparkles" aria-hidden="true">💖 ✨ 🎆 ✨ 💖</div>
+          <h3>Yay! Your Wish Is Sent To The Stars!</h3>
+          <p>
+            May every single wish you made today come true in the sweetest, brightest, most magical way.
+            You deserve a lifetime of laughter, love, and golden moments, My Princess! 🎂💗
+          </p>
+          <a href="#letterSection" class="btn-magic btn-pink btn-sm">
+            Read Your Birthday Letter 💌
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.3 Birthday Letter -->
+    <section class="bday-section bday-letter-section" id="letterSection">
+      <div class="section-inner reveal">
+        <p class="section-tag">From The Heart</p>
+        <h2 class="section-heading">A Letter For My Dhanushya 💌</h2>
+
+        <article class="love-letter" aria-label="Birthday letter for Dhanushya">
+          <div class="letter-stamp" aria-hidden="true">❤️</div>
+          <div class="letter-ornament" aria-hidden="true">✦ 💗 ✦</div>
+
+          <div class="letter-body">
+            <p class="letter-salutation">My Dearest Dhanushya ❤️,</p>
+
+            <p>Happy Birthday, My Beautiful Dhanu! 🎂</p>
+
+            <p>
+              Today is all about you.<br />
+              Your smile is my favorite thing.<br />
+              Your happiness is my biggest wish.
+            </p>
+
+            <p>May your life always be filled with happiness, love, success and beautiful memories.</p>
+
+            <p>I wish I could give you all the happiness in the world.</p>
+
+            <p>Keep smiling, keep shining and always be the beautiful person you are.</p>
+
+            <p>You deserve everything wonderful.</p>
+
+            <p class="letter-highlight">Happy Birthday, My Princess! ❤️</p>
+
+            <p class="letter-signature">
+              With lots of love,<br />
+              <span>Your Dhanu ❤️</span>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1.4 Reasons I Love You (Interactive Flip Cards) -->
+    <section class="bday-section bday-reasons-section" id="reasonsSection">
+      <div class="section-inner reveal">
+        <p class="section-tag">Little Truths</p>
+        <h2 class="section-heading">8 Reasons I Love You 💗</h2>
+        <p class="section-sub">
+          Tap each pink heart card to flip it open — there’s a sweet secret behind every one.
+        </p>
+        <div class="reasons-counter" id="reasonsCounter">0 / 8 revealed</div>
+        <div class="reasons-grid" id="reasonsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 Birthday Photo Gallery -->
+    <section class="bday-section bday-gallery-section" id="gallerySection">
+      <div class="section-inner reveal">
+        <p class="section-tag">Cherished Moments</p>
+        <h2 class="section-heading">Beautiful Birthday Girl 👑</h2>
+        <p class="section-sub">
+          Every single memory with you is my favorite treasure — tap any photo to view it full-size. 💗
+        </p>
+
+        <div class="pink-gallery-grid" id="pinkGalleryGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+        <input type="file" id="galleryFileInput" accept="image/*" hidden />
+      </div>
+    </section>
+
+    <!-- 1.6 Our Little Love Story Timeline -->
+    <section class="bday-section bday-story-section" id="storySection">
+      <div class="section-inner reveal">
+        <p class="section-tag">Our Journey</p>
+        <h2 class="section-heading">Our Favorite Chapters ✨</h2>
+        <p class="section-sub">
+          A little walk through the moments that turned ordinary days into my favorite memories.
+        </p>
+        <div class="story-timeline" id="storyTimeline">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.7 Cute Interactive Love Quiz -->
+    <section class="bday-section bday-quiz-section" id="quizSection">
+      <div class="section-inner reveal">
+        <p class="section-tag">Just For Fun</p>
+        <h2 class="section-heading">How Well Do You Know Us? 💕</h2>
+        <p class="section-sub">
+          A tiny, sweet birthday quiz made only for you — hint: you really can't lose!
+        </p>
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-progress" id="quizProgress" aria-hidden="true"></div>
+          <div class="quiz-body" id="quizBody">
+            <!-- Populated dynamically by script.js -->
+          </div>
+          <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite"></div>
+          <div class="quiz-result" id="quizResult" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.8 Birthday Love Vouchers / Gift Coupons -->
+    <section class="bday-section bday-coupons-section" id="couponsSection">
+      <div class="section-inner reveal">
+        <p class="section-tag">Gift Vouchers</p>
+        <h2 class="section-heading">Special Birthday Coupons 🎟️</h2>
+        <p class="section-sub">
+          Valid forever with zero expiry date — tap any voucher to claim it right now!
+        </p>
+        <div class="coupons-grid" id="couponsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+        <div class="coupons-reset-wrap">
+          <button type="button" class="link-subtle" id="resetCouponsBtn" hidden>
+            Reset vouchers to redeem again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.9 Final Birthday Surprise -->
+    <section class="bday-finale" id="bdayFinale">
+      <div class="finale-decor" aria-hidden="true">
+        <span class="finale-float f1">🌹</span>
+        <span class="finale-float f2">🎈</span>
+        <span class="finale-float f3">💖</span>
+        <span class="finale-float f4">🎆</span>
+        <span class="finale-float f5">🌹</span>
+        <span class="finale-float f6">🎈</span>
+        <span class="finale-float f7">💗</span>
+        <span class="finale-float f8">✨</span>
+      </div>
+
+      <div class="finale-inner reveal">
+        <div class="finale-crown" aria-hidden="true">👑</div>
+        <h2 class="finale-title">HAPPY BIRTHDAY DHANUSHYA! 🎂❤️</h2>
+        <p class="finale-message">
+          YOU ARE MY FAVORITE PERSON, MY HAPPINESS AND MY MOST BEAUTIFUL GIFT.
+        </p>
+
+        <div class="finale-actions">
+          <button type="button" class="btn-magic btn-cream" id="finaleFireworksBtn">
+            Celebrate With Fireworks 🎆
+          </button>
+          <button type="button" class="btn-magic btn-finale-next" id="oneMoreSurpriseBtn">
+            One More Surprise? 💗
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       EXPERIENCE 2: NEW YEAR 2027 CELEBRATION
+       ====================================================================== -->
+  <div class="view view-newyear" id="viewNewYear" hidden>
+    <!-- 2.1 New Year Hero & Live Countdown -->
+    <section class="nye-hero" id="nyeTop">
+      <div class="nye-stars" aria-hidden="true"></div>
+      <div class="nye-lantern-layer" id="nyeLanternLayer" aria-hidden="true"></div>
+
+      <div class="nye-hero-inner">
+        <p class="nye-eyebrow">A Brand New Chapter Begins ✨</p>
+        <h1 class="nye-title">Happy New Year<br /><span>2027</span> 🎆</h1>
+        <p class="nye-subtitle">
+          Here's to 365 brand new days of love, laughter, magic, and unforgettable memories with you, Dhanushya!
+        </p>
+
+        <div class="countdown-box" id="countdownBox" aria-live="polite">
+          <p class="countdown-label" id="countdownLabel">Countdown to 2027</p>
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="time-pill">
+              <strong id="cdDays">00</strong>
+              <span>Days</span>
+            </div>
+            <div class="time-pill">
+              <strong id="cdHours">00</strong>
+              <span>Hours</span>
+            </div>
+            <div class="time-pill">
+              <strong id="cdMinutes">00</strong>
+              <span>Minutes</span>
+            </div>
+            <div class="time-pill">
+              <strong id="cdSeconds">00</strong>
+              <span>Seconds</span>
+            </div>
+          </div>
+          <p class="countdown-arrived" id="countdownArrived" hidden>
+            🎉 Welcome 2027! May this year be your brightest one yet! 🎉
+          </p>
+        </div>
+
+        <div class="nye-actions">
+          <button type="button" class="btn-magic btn-gold" id="grandFireworksBtn">
+            Launch Grand Fireworks 🎇
+          </button>
+          <a href="#nyeWishes" class="btn-magic btn-midnight">
+            Explore 2027 Wishes ✨
+          </a>
+        </div>
+        <p class="nye-tap-hint">Tap anywhere in the midnight sky to launch your own fireworks!</p>
+      </div>
+    </section>
+
+    <!-- 2.2 2027 Wishes Grid -->
+    <section class="nye-section" id="nyeWishes">
+      <div class="section-inner reveal">
+        <p class="nye-section-tag">Wishes For 2027</p>
+        <h2 class="nye-section-heading">My Wishes For Your New Year 🌟</h2>
+        <p class="nye-section-sub">Tap each card to light up a golden promise for 2027.</p>
+
+        <div class="wishes-grid">
+          <button type="button" class="wish-card">
+            <span class="wish-icon" aria-hidden="true">💖</span>
+            <h3>Endless Happiness</h3>
+            <p>More belly laughs, sunny mornings, and reasons to flash your prettiest smile every single day.</p>
+          </button>
+          <button type="button" class="wish-card">
+            <span class="wish-icon" aria-hidden="true">✨</span>
+            <h3>Big Dreams Come True</h3>
+            <p>Every goal you chase, every hope you hold quietly — may 2027 bring them right to your hands.</p>
+          </button>
+          <button type="button" class="wish-card">
+            <span class="wish-icon" aria-hidden="true">🌸</span>
+            <h3>Peace &amp; Good Health</h3>
+            <p>Calm hearts, restful nights, gentle days, and glowing energy all through the year.</p>
+          </button>
+          <button type="button" class="wish-card">
+            <span class="wish-icon" aria-hidden="true">✈️</span>
+            <h3>Magical Adventures</h3>
+            <p>New places, spontaneous drives, late-night talks, and memories we'll smile about forever.</p>
+          </button>
+          <button type="button" class="wish-card">
+            <span class="wish-icon" aria-hidden="true">🏆</span>
+            <h3>Proud Milestones</h3>
+            <p>Success in everything you put your heart into — I'll always be cheering the loudest for you.</p>
+          </button>
+          <button type="button" class="wish-card">
+            <span class="wish-icon" aria-hidden="true">🥂</span>
+            <h3>Us, Always</h3>
+            <p>Another whole year of love, care, silly moments, and being each other's favorite person.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3 Release a 2027 Sky Lantern -->
+    <section class="nye-section nye-lantern-section">
+      <div class="section-inner reveal">
+        <div class="lantern-card">
+          <div class="lantern-emoji" aria-hidden="true">🏮</div>
+          <h2>Release a 2027 Wish Lantern</h2>
+          <p>Write one wish for 2027 and watch it float upward into the starry night sky.</p>
+          <form class="lantern-form" id="lanternForm">
+            <label for="lanternInput" class="sr-only">Your 2027 wish</label>
+            <input
+              type="text"
+              id="lanternInput"
+              maxlength="80"
+              placeholder="Write your wish for 2027..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-magic btn-gold">Send Lantern ✨</button>
+          </form>
+          <p class="lantern-feedback" id="lanternFeedback" hidden aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.4 New Year Note & Return Button -->
+    <section class="nye-finale">
+      <div class="section-inner reveal">
+        <p class="nye-note-script">To a sparkling 2027, My Dhanu 💗</p>
+        <p class="nye-finale-text">
+          Thank you for making the past year brighter just by being in it.
+          I can't wait to celebrate every single season of 2027 with you.
+        </p>
+        <div class="nye-actions">
+          <button type="button" class="btn-magic btn-pink" data-switch="birthday">
+            Back to Birthday Surprise 🎂
+          </button>
+          <button type="button" class="btn-magic btn-midnight" id="nyeMenuBtn">
+            Opening Menu ☰
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Photo Preview Lightbox -->
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Birthday photo viewer" hidden>
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close photo">&times;</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
